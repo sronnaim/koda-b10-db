@@ -1,6 +1,6 @@
-# Weekly 9 DB
+# Week 9: Database
 
-## Library Management ERD
+## Minitask 1: Library Management ERD
 ```mermaid
 ---
 title: Library Management
@@ -125,7 +125,7 @@ Ref: "borrow_logs"."member_id" ?> "members"."id"
 Ref: "borrow_logs"."librarian_id" ?> "librarians"."id"
 ```
 
-## E-Wallet ERD
+## Minitask 2: E-Wallet ERD
 
 ```mermaid
 ---
