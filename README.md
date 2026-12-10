@@ -46,9 +46,9 @@ MEMBER {
 }
 
 BORROW_LOG {
-  string  book_id       PK
-  string  member_id     PK
-  string  librarian_id  PK
+  string  book_id       PK,FK
+  string  member_id     PK,FK
+  string  librarian_id  PK,FK
   date    timestamp     PK
 }
 
