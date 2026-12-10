@@ -157,6 +157,29 @@ TRANSACTION }o--|| ACCOUNT : "transaction to"
 TRANSACTION }o--|| ACCOUNT : "transaction from"
 ```
 
-```
+```dbdiagram
+Table users {
+  email     string  [pk]
+  fullName  string
+}
 
+Table accounts {
+  id      string      [pk]
+  int     balance
+  string  user_email
+}
+
+Table transactions {
+  id            string  [pk]
+  sender_id     string
+  receiver_id   string
+  amount        int
+  timestamp     date
+}
+
+Ref: "users"."email" -? "accounts"."string"
+
+Ref: "transactions"."sender_id" ?> "accounts"."id"
+
+Ref: "transactions"."receiver_id" ?> "accounts"."id"
 ```
