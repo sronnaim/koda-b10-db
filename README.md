@@ -57,7 +57,7 @@ BOOK }o--|| AUTHOR : "authored by"
 BOOK ||--|{ CATEGORIZATION : "categorized as"
 CATEGORIZATION }o--|| CATEGORY : "labeled by"
 
-BOOK ||--o{ BOOKSHELF : "stored in"
+BOOK }o--|| BOOKSHELF : "stored in"
 
 BOOK ||--o{ BORROW_LOG : "borrowed as"
 BORROW_LOG }o--|| MEMBER : "borrowed by"
