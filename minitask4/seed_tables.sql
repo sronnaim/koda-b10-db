@@ -58,7 +58,7 @@ VALUES (1, 'Leonardo', 'DiCaprio'),
     (26, 'Viggo', 'Mortensen'),
     (27, 'Russell', 'Crowe'),
     (28, 'Joaquin', 'Phoenix'),
-    (29, 'Christian', 'Bale'),
+    (29, 'Tom', 'Hardy'),
     (30, 'Rumi', 'Hiiragi'),
     (31, 'Miyu', 'Irino'),
     (32, 'Bill', 'Murray'),
@@ -200,3 +200,67 @@ VALUES (
         11,
         10
     );
+
+INSERT INTO
+    movies_actors (movie_id, actor_id, role)
+VALUES
+    -- Inception
+    (1, 1, 'Dom Cobb'),
+    (1, 2, 'Arthur'),
+    (1, 35, 'Mal'),
+
+-- Interstellar
+(2, 6, 'Cooper'), (2, 7, 'Brand'), (2, 3, 'Murph'),
+
+-- The Dark Knight
+(3, 8, 'Bruce Wayne'), (3, 9, 'Joker'), (3, 3, 'Scarecrow'),
+
+-- Dune
+(4, 4, 'Paul Atreides'),
+(4, 5, 'Lady Jessica'),
+(4, 21, 'Princess Irulan'),
+
+-- Dune: Part Two
+(5, 4, 'Paul Atreides'),
+(5, 5, 'Lady Jessica'),
+(5, 21, 'Princess Irulan'),
+
+-- Pulp Fiction
+(6, 13, 'Jules Winnfield'),
+(6, 14, 'Mia Wallace'),
+(6, 15, 'Vincent Vega'),
+
+-- Once Upon a Time in Hollywood
+(7, 1, 'Rick Dalton'),
+(7, 10, 'Cliff Booth'),
+(7, 12, 'Sharon Tate'),
+
+-- The Departed
+(8, 16, 'Frank Costello'),
+(8, 1, 'Billy Costigan'),
+(8, 17, 'Queenan'),
+
+-- Catch Me If You Can
+(9, 18, 'Carl Hanratty'),
+(9, 19, 'Frank Abagnale'),
+(9, 20, 'Brenda Strong'),
+
+-- Fight Club
+(10, 10, 'Tyler Durden'),
+(10, 11, 'Narrator'),
+(10, 12, 'Marla Singer'),
+
+-- Barbie
+(11, 12, 'Barbie'), (11, 35, 'Ken'), (11, 32, 'Ruth Handler'),
+
+-- Parasite
+(12, 22, 'Kim Ki-taek'), (12, 23, 'Kim Ki-woo'), (12, 20, 'Jessica'),
+
+-- The Lord of the Rings
+(13, 24, 'Frodo Baggins'), (13, 25, 'Gandalf'), (13, 26, 'Aragorn'),
+
+-- Gladiator
+(14, 27, 'Maximus'), (14, 28, 'Commodus'), (14, 29, 'Juba'),
+
+-- Spirited Away
+(15, 30, 'Chihiro'), (15, 31, 'Haku'), (15, 32, 'Yubaba');
