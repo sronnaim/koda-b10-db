@@ -1,31 +1,34 @@
 CREATE TABLE "movies" (
-    "id" int PRIMARY KEY,
-    "title" text,
-    "release_date" timestamp,
-    "rating" float,
-    "director_id" int,
-    "genre_id" int
+    "id" SERIAL PRIMARY KEY,
+    "title" VARCHAR(200),
+    "release_date" TIMESTAMP,
+    "rating" REAL,
+    "director_id" INTEGER,
+    "genre_id" INTEGER
 );
 
 CREATE TABLE "actors" (
-    "id" int PRIMARY KEY,
-    "first_name" text,
-    "last_name" text
+    "id" SERIAL PRIMARY KEY,
+    "first_name" VARCHAR(200),
+    "last_name" VARCHAR(200)
 );
 
 CREATE TABLE "movies_actors" (
-    "movie_id" int,
-    "actor_id" int,
-    "role" text
+    "movie_id" INTEGER,
+    "actor_id" INTEGER,
+    "role" VARCHAR(200)
 );
 
 CREATE TABLE "directors" (
-    "id" int PRIMARY KEY,
-    "first_name" text,
-    "last_name" text
+    "id" SERIAL PRIMARY KEY,
+    "first_name" VARCHAR(200),
+    "last_name" VARCHAR(200)
 );
 
-CREATE TABLE "genres" ( "id" int PRIMARY KEY, "name" text );
+CREATE TABLE "genres" (
+    "id" SERIAL PRIMARY KEY,
+    "name" VARCHAR(50)
+);
 
 ALTER TABLE "movies_actors"
 ADD FOREIGN KEY ("movie_id") REFERENCES "movies" ("id") DEFERRABLE INITIALLY IMMEDIATE;

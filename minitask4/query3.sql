@@ -51,9 +51,15 @@ GROUP BY
 ORDER BY total_titles_produced DESC
 LIMIT 1;
 
--- record of movie: [genre]
-SELECT m.title, string_agg (g.name, ',') AS "genres"
-FROM movies m
-    JOIN genres g ON m.genre_id = g.id
+-- record of movie: [actors]
+SELECT m.title, string_agg (
+        concat_ws(
+            ' ', a.first_name, a.last_name
+        ), ','
+    ) AS "actors"
+FROM
+    movies m
+    JOIN movies_actors ma ON ma.movie_id = m.id
+    JOIN actors a ON a.id = ma.actor_id
 GROUP BY
     m.id;
