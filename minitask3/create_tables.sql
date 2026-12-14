@@ -1,34 +1,34 @@
 CREATE TABLE authors (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid (),
-    name varchar(200) NOT NULL
+    id uuid PRIMARY KEY DEFAULT uuidv4 (),
+    name varchar(200)
 );
 
 CREATE TABLE categories (
     id serial PRIMARY KEY,
-    label varchar(50) UNIQUE NOT NULL
+    label varchar(50) NOT NULL UNIQUE
 );
 
 CREATE TABLE bookshelves (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid (),
-    label char(11) UNIQUE NOT NULL
+    id uuid PRIMARY KEY DEFAULT uuidv4 (),
+    label char(11) UNIQUE
 );
 
 CREATE TABLE librarians (
     id serial PRIMARY KEY,
-    name varchar(200) NOT NULL
+    name varchar(200)
 );
 
 CREATE TABLE members (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid (),
-    name varchar(200) NOT NULL
+    id uuid PRIMARY KEY DEFAULT uuidv4 (),
+    name varchar(200)
 );
 
 CREATE TABLE books (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid (),
-    title varchar(255),
-    publish_date date,
-    author_id uuid NOT NULL REFERENCES authors (id),
-    shelf_id uuid NOT NULL REFERENCES bookshelves (id)
+    id uuid PRIMARY KEY DEFAULT uuidv4 (),
+    title varchar(255) NOT NULL,
+    publish_date date NOT NULL,
+    author_id uuid REFERENCES authors (id) NOT NULL,
+    shelf_id uuid REFERENCES bookshelves (id) NOT NULL
 );
 
 CREATE TABLE categorizations (
@@ -38,11 +38,15 @@ CREATE TABLE categorizations (
 );
 
 CREATE TABLE checkouts (
-    id uuid PRIMARY KEY DEFAULT gen_random_uuid (),
-    book_id uuid NOT NULL REFERENCES books (id),
-    member_id uuid NOT NULL REFERENCES members (id),
-    librarian_id serial NOT NULL REFERENCES librarians (id),
-    until_date date NOT NULL,
+    book_id uuid REFERENCES books (id),
+    member_id uuid REFERENCES members (id),
+    librarian_id serial REFERENCES librarians (id),
     created_at timestamp DEFAULT now(),
-    returned_at timestamp
+    return_date date NOT NULL,
+    PRIMARY KEY (
+        book_id,
+        member_id,
+        librarian_id,
+        created_at
+    )
 );

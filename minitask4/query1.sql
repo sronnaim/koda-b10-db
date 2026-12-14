@@ -21,7 +21,7 @@ WHERE (rating BETWEEN 5 AND 7)
         extract(
             YEAR
             FROM release_date
-        ) BETWEEN 2003 AND 2007
+        ) BETWEEN 2004 AND 2006
     );
 -- movies, rating = 6
 SELECT * FROM movies Where rating = 6;

@@ -4,6 +4,11 @@ CREATE TABLE authors (
 );
 
 ALTER TABLE authors
+ALTER id
+SET DEFAULT gen_random_uuid (),
+ALTER name
+SET
+    NOT NULL;
 
 CREATE TABLE categories (
     id serial PRIMARY KEY,
