@@ -1,0 +1,3 @@
+CREATE USER myapp PASSWORD 'secret';
+
+GRANT ALL ON
