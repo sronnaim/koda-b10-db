@@ -76,3 +76,28 @@ VALUES (
         15.00,
         '2024-04-03'
     );
+
+CREATE TABLE "Products" (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price INT NOT NULL CHECK (price > 0)
+);
+
+CREATE TABLE "Sales" (
+    id SERIAL PRIMARY KEY,
+    product_id INT REFERENCES "Products" (id) NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0)
+);
+
+INSERT INTO
+    "Products" (name, price)
+VALUES ('Laptop', 1000),
+    ('Phone', 600),
+    ('Tablet', 400);
+
+INSERT INTO
+    "Sales" (product_id, quantity)
+VALUES (1, 5),
+    (2, 10),
+    (3, 7),
+    (1, 3);
