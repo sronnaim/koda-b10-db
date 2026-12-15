@@ -11,17 +11,19 @@ FROM
     JOIN movies m ON m.director_id = d.id
     JOIN genres g ON m.genre_id = g.id
 GROUP BY
-    d.id
+    d.first_name,
+    d.last_name
 ORDER BY d.first_name;
 
 -- actors role > 5
 SELECT concat_ws(
         ' ', a.first_name, a.last_name
-    ) AS actor, count(ma.role) as "total_roles_posed"
+    ) AS actor, count(ma.role) as "total_roles_played"
 FROM actors a
     JOIN movies_actors ma ON ma.actor_id = a.id
 GROUP BY
-    a.id
+    a.first_name,
+    a.last_name
 HAVING
     count(ma.role) > 5
 ORDER BY a.first_name;
@@ -33,7 +35,8 @@ SELECT concat_ws(
 FROM directors d
     JOIN movies m ON m.director_id = d.id
 GROUP BY
-    d.id
+    d.first_name,
+    d.last_name
 ORDER BY total_movies_directed DESC
 LIMIT 1;
 
