@@ -8,31 +8,26 @@ WHERE
     );
 
 -- customers transactions with total > their avg customer transactions
-SELECT t.customer_id, t.transaction_id, t.amount
-FROM transactions t
+SELECT t1.customer_id, t1.transaction_id, t1.amount
+FROM transactions t1
 WHERE
     amount > (
         SELECT AVG(amount)
-        FROM transactions
+        FROM transactions t2
         WHERE
-            customer_id = t.customer_id
+            t2.customer_id = t1.customer_id
     );
 
 -- customers sales with total > 30 on 'Keyboard' item
 WITH
     sales_with_total AS (
         SELECT
-            *,
+            customer_id,
+            product,
             price_per_unit * quantity as total
         FROM sales
     )
-SELECT
-    customer_id,
-    sale_id,
-    product,
-    quantity,
-    price_per_unit,
-    total
+SELECT customer_id, total
 FROM sales_with_total
 WHERE
     total > 30
@@ -40,17 +35,17 @@ WHERE
 
 -- customer whose bought product has only been sold once
 WITH
-    products_sales AS (
-        SELECT product, sum(quantity) AS num_sold
+    sales_frequencies AS (
+        SELECT product, count(sale_id) AS transactions_count
         FROM sales
         GROUP BY
             product
     )
-SELECT s.customer_id, s.product, s.quantity
-FROM sales s
-    JOIN products_sales ps ON ps.product = s.product
+SELECT f.product, f.transactions_count, s.customer_id
+FROM sales_frequencies f
+    JOIN sales s ON s.product = f.product
 WHERE
-    ps.num_sold = 1;
+    f.transactions_count = 1;
 
 -- products with total sold >= 7
 WITH
@@ -61,7 +56,7 @@ WITH
         GROUP BY
             p.id
     )
-SELECT *
+SELECT name, num_sold
 FROM products_sales
 WHERE
     num_sold >= 7;
